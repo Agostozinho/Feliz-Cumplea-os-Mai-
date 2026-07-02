@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Para Mai 💛🖤</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffd1dc;
+            font-family: 'Quicksand', sans-serif;
+            color: #4a3b32;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Caveat', cursive;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 20px;
+            color: #5c4033;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .header-img {
+            height: 100px; 
+            vertical-align: middle;
+            mix-blend-mode: multiply; 
+        }
+
+        /* Contenedor del Juego */
+        .game-section {
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px dashed #d4a373;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px 0;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .instructions {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Lista de palabras */
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .word-item {
+            background: #fff;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            color: #d4a373;
+            transition: all 0.3s;
+        }
+
+        .word-found-style {
+            text-decoration: line-through;
+            background: #d4a373;
+            color: #fff;
+        }
+
+        /* Grilla Sopa de Letras */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+            max-width: 400px;
+            margin: 0 auto 20px auto;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .cell:active {
+            transform: scale(0.9);
+        }
+
+        .cell.selected {
+            background: #ffb7b2;
+            color: white;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .cell.found {
+            background: #e6b800; /* Dorado */
+            color: white;
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-clear {
+            background-color: #ffb7b2;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-clear:hover {
+            transform: scale(1.05);
+            background-color: #ff9a9e;
+        }
+
+        /* Sección del Regalo */
+        .gift-section {
+            display: none; /* Oculto al inicio */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+            animation: fadeIn 1s ease;
+        }
+
+        .gift {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+
+        .gift:hover {
+            transform: scale(1.1);
+        }
+
+        .gift.shake {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Carta */
+        .letter-section {
+            display: none; /* Oculto al inicio */
+            background: #fff9f0;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>
+        <img src="https://i.pinimg.com/736x/a4/7f/f6/a47ff6ef4886f7b24af81cbd69887b0e.jpg" alt="Chococat" class="header-img"> 
+        ¡Feliz Cumpleaños, Mai! 
+        <img src="https://i.pinimg.com/736x/ce/43/93/ce43932e947d385798a871e74a48780b.jpg" alt="Pompompurin" class="header-img">
+    </h1>
+
+    <!-- Sopa de Letras -->
+    <div class="game-section" id="game-container">
+        <h2>Sopa de Letras 🔍</h2>
+        <p class="instructions">Tocá las letras en orden para formar las palabras. ¡Encontrá todas para tu sorpresa!</p>
+        
+        <div class="word-list">
+            <span class="word-item" id="word-cabalo">CABALO</span>
+            <span class="word-item" id="word-gordito">GORDITO</span>
+            <span class="word-item" id="word-conchuda">CONCHUDA</span>
+            <span class="word-item" id="word-miata">MIATA</span>
+            <span class="word-item" id="word-vainilla">VAINILLA</span>
+            <span class="word-item" id="word-crab">CRAB</span>
+        </div>
+
+        <div class="grid" id="grid"></div>
+        
+        <button class="btn-clear" onclick="clearSelection()">Limpiar Selección 🧹</button>
+    </div>
+
+    <!-- Regalo Animado -->
+    <div class="gift-section" id="gift-container">
+        <h2>¡Lo lograste! 🎉</h2>
+        <p>Tocá el regalo para abrirlo</p>
+        <div class="gift" onclick="openGift()">🎁</div>
+    </div>
+
+    <!-- Carta Principal -->
+    <div class="letter-section" id="letter-container">
+        <p class="letter-text">
+            Te deseo un muy feliz cumpleaños, Mai. Sé que estás pasando por un momento difícil, pero que eso no opaque este día especial. Espero que disfrutes cada regalo que te hago, porque todos van con todo mi amor y cariño. No solo porque sea un día especial voy a regalarte algo; voy a hacerlo siempre que pueda, porque ver tu sonrisa y saber que contribuí a que estés más tranquila y feliz, para mí es suficiente.
+        </p>
+        <p class="letter-text">
+            Quería decirte que conocerte fue de las cosas más lindas que me dio la vida. Desde que coincidimos aquel 22/02/2026 le diste muchísima felicidad a mi vida. En cada momento que compartimos juntos, ya sea en llamada, chateando o en persona, disfruto cada segundo de tu compañía. Lográs darme una paz y una felicidad increíbles, y espero que en este tiempo que llevamos juntos haya podido hacer tus días más tranquilos y felices.
+        </p>
+        <p class="letter-text">
+            Sé que ahora necesitás tomar distancia, y por más que me desgarre el alma, quiero que sepas que lo entiendo y, sobre todo, lo respeto. Como te dije varias veces, tu tranquilidad y felicidad siempre van a ser mi prioridad, y si eso implica darte tu espacio, lo voy a hacer. No te voy a presionar ni a agobiar.
+        </p>
+        <p class="letter-text">
+            Solo quiero que sepas que te sigo amando muchísimo, que te apoyo y que siempre voy a estar acá para cuando quieras charlar, jugar o vernos. Pasalo hermoso hoy, te lo merecés.
+        </p>
+    </div>
+
+    <script>
+        // Diseño de la grilla 10x10
+        const gridData = [
+            ['V','A','I','N','I','L','L','A','Q','W'],
+            ['E','R','T','Y','U','I','O','P','S','M'],
+            ['Z','C','O','N','C','H','U','D','A','I'],
+            ['X','K','L','M','N','B','V','C','X','A'],
+            ['G','O','R','D','I','T','O','F','G','T'],
+            ['P','Q','W','E','R','T','Y','U','I','A'],
+            ['L','P','C','A','B','A','L','O','S','D'],
+            ['N','Z','X','C','V','B','N','M','K','L'],
+            ['J','R','T','Y','U','I','O','P','A','S'],
+            ['C','R','A','B','J','K','L','M','N','B']
+        ];
+        
+        const targets = ["CABALO", "GORDITO", "CONCHUDA", "MIATA", "VAINILLA", "CRAB"];
+        let foundWords = 0;
+        let currentSelection = []; 
+
+        // Inicializar Grilla
+        const gridEl = document.getElementById('grid');
+        gridData.forEach((row, r) => {
+            row.forEach((char, c) => {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.innerText = char;
+                cell.dataset.r = r;
+                cell.dataset.c = c;
+                cell.onclick = () => selectCell(cell, r, c, char);
+                gridEl.appendChild(cell);
+            });
+        });
+
+        // Lógica de Selección
+        function selectCell(cell, r, c, char) {
+            if (cell.classList.contains('found')) return;
+
+            const isSelected = cell.classList.contains('selected');
+            if (isSelected) {
+                cell.classList.remove('selected');
+                currentSelection = currentSelection.filter(item => !(item.r === r && item.c === c));
+            } else {
+                cell.classList.add('selected');
+                currentSelection.push({r, c, char});
+                checkWord();
+            }
+        }
+
+        // Chequear si se formó una palabra
+        function checkWord() {
+            const word = currentSelection.map(i => i.char).join('');
+            const wordReversed = currentSelection.map(i => i.char).reverse().join('');
+
+            const matchedWord = targets.find(t => t === word || t === wordReversed);
+
+            if (matchedWord) {
+                // Marcar como encontrada
+                currentSelection.forEach(item => {
+                    const cell = document.querySelector(`.cell[data-r="${item.r}"][data-c="${item.c}"]`);
+                    cell.classList.remove('selected');
+                    cell.classList.add('found');
+                });
+                
+                // Tachar la palabra de la lista
+                document.getElementById(`word-${matchedWord.toLowerCase()}`).classList.add('word-found-style');
+                
+                currentSelection = [];
+                foundWords++;
+
+                // Si gana, mostrar regalo
+                if (foundWords === targets.length) {
+                    setTimeout(() => {
+                        document.getElementById('game-container').style.display = 'none';
+                        document.getElementById('gift-container').style.display = 'flex';
+                    }, 800);
+                }
+            }
+        }
+
+        // Limpiar botones presionados por error
+        function clearSelection() {
+            currentSelection.forEach(item => {
+                const cell = document.querySelector(`.cell[data-r="${item.r}"][data-c="${item.c}"]`);
+                cell.classList.remove('selected');
+            });
+            currentSelection = [];
+        }
+
+        // Animación del regalo y revelar carta
+        function openGift() {
+            const gift = document.querySelector('.gift');
+            gift.classList.add('shake');
+            
+            setTimeout(() => {
+                document.getElementById('gift-container').style.display = 'none';
+                document.getElementById('letter-container').style.display = 'block';
+            }, 1200); // Tiembla 1.2 segundos antes de abrir
+        }
+    </script>
+
+</body>
+</html>
